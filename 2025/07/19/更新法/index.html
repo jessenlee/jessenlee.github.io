@@ -46,7 +46,7 @@
 <p>摘要：如何为博客新增文章、本地预览与发布上线，以及删除文章和改动主题的速查手册（2026-12 更新）。</p>
 </blockquote>
 <h1 id="博客维护方法">博客维护方法</h1>
-<p>隔段时间才写一篇，再来维护时多半已经忘了命令。这篇是我给自己留的速查手册，按现在实际在用的方式整理：<strong>本地写 Markdown，推到源仓库，自动发布上线</strong>。</p>
+<p>隔段时间才写一篇，再来维护时多半已经忘了命令。这篇是我给自己留的速查手册，按现在实际在用的方式整理：<strong>本地写 Markdown，一条命令构建并发布到 <code>jessenlee.com</code></strong>。</p>
 <h2 id="先认清三个地方">先认清三个地方</h2>
 <table>
 <thead>
@@ -60,22 +60,22 @@
 <tr>
 <td>本地目录</td>
 <td><code>C:/Users/Administrator/Documents/blog/hexo-source</code></td>
-<td>写作与构建的工作目录</td>
+<td>写作、预览与发布的工作目录</td>
 </tr>
 <tr>
 <td>私有源仓库</td>
 <td><code>jessenlee/blog-source</code>（<code>main</code> 分支）</td>
-<td>存文章源码、主题与后台配置，<strong>平时只推这里</strong></td>
+<td>存文章源码、主题与后台配置，用于备份；<strong>推送它不会自动更新线上</strong></td>
 </tr>
 <tr>
 <td>公开站点仓库</td>
 <td><code>jessenlee/jessenlee.github.io</code>（<code>main</code> 分支）</td>
-<td>只存生成的静态页面，由 Actions 自动同步，<strong>不要手动推送</strong></td>
+<td>存生成的静态页面，由 <code>npm run publish</code> 直接同步，<strong>上线以这里为准</strong></td>
 </tr>
 </tbody>
 </table>
-<p>线上域名 <code>https://jessenlee.com</code> 指向公开站点仓库。主题是 <code>themes/minimal</code>（案头青灯），站点配置在根目录 <code>_config.yml</code>。</p>
-<h2 id="新增一篇文章（本地方式，推荐）">新增一篇文章（本地方式，推荐）</h2>
+<p>线上域名 <code>https://jessenlee.com</code> 指向公开站点仓库。主题是 <code>themes/minimal</code>（案头青灯），站点配置在根目录 <code>_config.yml</code>。发布用的是本机已登录的 GitHub 凭据，不依赖任何 Actions 令牌。</p>
+<h2 id="新增一篇文章">新增一篇文章</h2>
 <h3 id="1-新建-Markdown-文件">1. 新建 Markdown 文件</h3>
 <p>在 <code>hexo-source/source/_posts/</code> 下新建 <code>文章标题.md</code>，或执行：</p>
 <pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">cd C:&#x2F;Users&#x2F;Administrator&#x2F;Documents&#x2F;blog&#x2F;hexo-source
@@ -93,50 +93,40 @@ cover_alt:                  # 可选，封面说明
 <h3 id="2-本地预览">2. 本地预览</h3>
 <pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm run preview</code></pre>
 <p>这条命令会先构建（生成后台配置、清理缓存、生成静态页），再启动 <code>http://127.0.0.1:4000</code>。改完文字刷新浏览器即可查看；结束预览按 <code>Ctrl+C</code>。</p>
-<p>只想检查构建是否通过，可以单独执行：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm run build</code></pre>
-<blockquote>
-<p>项目没有配置 <code>hexo d</code> 部署插件，也不需要它。构建产物在 <code>public/</code>，仅供本地查看和 Actions 发布使用。</p>
-</blockquote>
-<h3 id="3-提交并推送">3. 提交并推送</h3>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">git add source&#x2F;_posts&#x2F;文章标题.md
+<p>只想检查构建是否通过，可以单独执行 <code>npm run build</code>。项目没有配置 <code>hexo d</code> 部署插件，也不需要它。</p>
+<h3 id="3-发布上线">3. 发布上线</h3>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm run publish</code></pre>
+<p>这一条命令会依次完成四件事：按生产配置构建 → 更新本地 <code>.publish-cache/</code> 发布缓存 → 同步构建产物 → 提交并推送到 <code>jessenlee.github.io</code> 的 <code>main</code>。首次运行会自动克隆公开仓库，之后都复用缓存。</p>
+<p>推送成功通常 1–2 分钟后生效，GitHub Pages 缓存最长约 10 分钟；没看到新文章就 <code>Ctrl+F5</code> 强制刷新。</p>
+<p>发布前想先看会变更哪些文件，可以演练一次：</p>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm run publish:dry</code></pre>
+<h3 id="4-备份源码（建议）">4. 备份源码（建议）</h3>
+<p>文章内容已经在公开仓库生成的页面里，但 Markdown 源文件建议顺手备份到私有源仓库：</p>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">git add -A
 git commit -m &quot;add: 文章标题&quot;
 git push origin main</code></pre>
-<p>推送到 <code>blog-source</code> 的 <code>main</code> 后，会自动触发 <code>Publish blog</code> 工作流：拉取源码 → <code>npm ci &amp;&amp; npm run build</code> → 把 <code>public/</code> 同步到 <code>jessenlee.github.io</code> 的 <code>main</code> → GitHub Pages 上线。通常 1–2 分钟生效，Pages 缓存最长约 10 分钟，没看到就 <code>Ctrl+F5</code> 强制刷新。</p>
-<p>自动发布依赖源仓库的两个 Actions 配置：变量 <code>CMS_OAUTH_BASE_URL</code>（指向 OAuth 登录服务）和 Secret <code>PAGES_PUBLISH_TOKEN</code>（对 <code>jessenlee.github.io</code> 有 Contents 读写权限的 GitHub 令牌）。若工作流失败，去 <code>blog-source</code> 的 <strong>Actions → Publish blog</strong> 看日志。</p>
-<h2 id="新增一篇文章（网站后台方式）">新增一篇文章（网站后台方式）</h2>
-<p>打开 <code>https://jessenlee.com/admin/</code>，用 GitHub 登录，左侧「文章」→ <strong>New 文章</strong>，填写：</p>
-<ul>
-<li><strong>标题</strong>、<strong>日期</strong>（必填）</li>
-<li><strong>分类</strong>：<code>技术</code> / <code>读书笔记</code> / <code>随笔</code> 三选一</li>
-<li><strong>摘要</strong>、<strong>封面 / 封面说明</strong>（选填，建议写摘要）</li>
-<li><strong>正文</strong>：富文本编辑，右侧实时预览与前台「案头青灯」版式一致</li>
-</ul>
-<p>右上角点 <strong>Publish</strong> 即提交到 <code>blog-source</code> 的 <code>main</code>，后续自动发布流程与本地方式相同（后台已设为 <code>simple</code> 模式，不需要建草稿 PR）。</p>
+<p>改主题、改诗句或改后台配置时，<strong>务必</strong>做这一步，否则源码只留在本地。</p>
 <blockquote>
-<p>后台登录走 Cloudflare Worker 的 OAuth 服务；若所在网络打不开 <code>workers.dev</code>，直接用上面的本地方式即可，效果完全一样。</p>
+<p>网站后台 <code>https://jessenlee.com/admin/</code> 也可写文章，但登录依赖 Cloudflare Worker 的 OAuth 服务，且发布后依赖 Actions 同步；若所在网络打不开或同步失败，直接用上面的本地流程即可，效果完全一样。</p>
 </blockquote>
 <h2 id="删除或修改文章">删除或修改文章</h2>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash"># 删除
-git rm source&#x2F;_posts&#x2F;文章标题.md
-git commit -m &quot;remove: 文章标题&quot;
-git push origin main
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash"># 删除或修改 source&#x2F;_posts&#x2F; 下对应的 .md 文件后
+npm run preview        # 可选，先本地确认
+npm run publish        # 发布到线上
 
-# 修改
-git add source&#x2F;_posts&#x2F;文章标题.md
-git commit -m &quot;update: 文章标题&quot;
-git push origin main</code></pre>
-<p>只是暂时不想公开，把文件移到 <code>source/_drafts/</code> 并提交即可，草稿不会生成到站点。</p>
-<p>推送后同样由 <code>Publish blog</code> 自动重建并同步线上；若本地生成的页面有残留，先 <code>npm run build</code>（内部已含 <code>hexo clean</code>）再检查。</p>
+# 顺手备份源码
+git add -A &amp;&amp; git commit -m &quot;update: 文章标题&quot; &amp;&amp; git push origin main</code></pre>
+<p>只是暂时不想公开，把文件移到 <code>source/_drafts/</code> 再发布即可，草稿不会生成到站点。</p>
 <h2 id="改动主题与文案">改动主题与文案</h2>
 <p>版式、诗句、配色都在 <code>hexo-source/themes/minimal/</code>：</p>
 <ul>
 <li><code>source/css/site.css</code>：配色、纸纹、线装版框与字体排版</li>
 <li><code>layout/*.ejs</code>、<code>layout/partials/posts.ejs</code>：刊头诗句、导航、首页题词、页脚及文章列表</li>
 <li><code>source/admin/index.html</code>、<code>source/css/admin.css</code>、<code>source/css/admin-preview.css</code>：写作后台的外观与实时预览模板</li>
-<li><code>scripts-config/admin.cjs</code>：后台字段与发布模式（<code>publish_mode: simple</code>）</li>
+<li><code>scripts-config/admin.cjs</code>：后台字段与发布模式；<code>scripts-config/publish.cjs</code>：本地发布脚本</li>
+<li><code>package.json</code>：<code>npm run build / preview / publish / publish:dry</code> 命令入口</li>
 </ul>
-<p>改完先 <code>npm run preview</code> 确认，再 <code>git add -A &amp;&amp; git commit &amp;&amp; git push origin main</code> 推送上线。</p>
+<p>改完先 <code>npm run preview</code> 确认，再 <code>npm run publish</code> 上线，最后 <code>git push origin main</code> 备份源码。</p>
 <h2 id="常见问题">常见问题</h2>
 <table>
 <thead>
@@ -147,20 +137,24 @@ git push origin main</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>推送后网站没更新</td>
-<td>看 <code>blog-source</code> → Actions → <code>Publish blog</code> 是否成功；成功但页面仍旧，多半是 Pages 缓存，稍等并强制刷新</td>
+<td>发布后网站没更新</td>
+<td>等 1–2 分钟并强制刷新；Pages 缓存最长约 10 分钟</td>
 </tr>
 <tr>
-<td>工作流报 <code>could not read Username</code></td>
-<td>Secret <code>PAGES_PUBLISH_TOKEN</code> 过期，在源仓库 Settings → Secrets and variables → Actions 更新令牌</td>
+<td><code>npm run publish</code> 提示认证失败</td>
+<td>确认本机 Git 已登录有 <code>jessenlee.github.io</code> 写权限的 GitHub 账号（<code>git credential fill</code> 可检查）</td>
 </tr>
 <tr>
-<td>后台发布后没上线</td>
-<td>检查 Actions 变量 <code>CMS_OAUTH_BASE_URL</code> 是否非空，以及 <code>Publish blog</code> 运行状态</td>
+<td>首次发布克隆很慢</td>
+<td><code>.publish-cache/</code> 只在第一次克隆，之后都是增量同步；该目录已加入 <code>.gitignore</code></td>
 </tr>
 <tr>
 <td>本地预览端口被占用</td>
 <td>结束占用的 4000 端口进程，或改用 <code>npx http-server public -a 127.0.0.1 -p 5000 -c-1</code></td>
+</tr>
+<tr>
+<td>想恢复 GitHub Actions 自动发布</td>
+<td>给 <code>blog-source</code> 的 Secret <code>PAGES_PUBLISH_TOKEN</code> 换成对 <code>jessenlee.github.io</code> 有 Contents: Read and write 的令牌</td>
 </tr>
 </tbody>
 </table>
@@ -168,9 +162,10 @@ git push origin main</code></pre>
 <pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">cd C:&#x2F;Users&#x2F;Administrator&#x2F;Documents&#x2F;blog&#x2F;hexo-source
 npx hexo new post &quot;文章标题&quot;    # 新建文章
 npm run preview               # 构建并本地预览（127.0.0.1:4000）
-npm run build                 # 仅构建，检查是否报错
-git add -A &amp;&amp; git commit -m &quot;...&quot; &amp;&amp; git push origin main   # 推送后自动上线</code></pre>
-<p>日常写文章记住三步就够：<strong>写 <code>_posts/*.md</code> → <code>npm run preview</code> 看一眼 → <code>git push origin main</code></strong>。</p>
+npm run publish:dry           # 演练，只看变更不推送
+npm run publish               # 构建并发布到 jessenlee.com
+git add -A &amp;&amp; git commit -m &quot;...&quot; &amp;&amp; git push origin main   # 备份源码到私有仓库</code></pre>
+<p>日常写文章记住三步就够：<strong>写 <code>_posts/*.md</code> → <code>npm run preview</code> 看一眼 → <code>npm run publish</code> 上线</strong>。</p>
 </div>
   <p class="article-back"><a href="/">← 返回书目</a></p>
 </article>
