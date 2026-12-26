@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>博客维护方法 · JessenLee</title>
-  <meta name="description" content="Hexo 博客的日常维护速查手册——从生成、预览到部署的全流程命令，以及如何删除文章和管理主题。">
+  <meta name="description" content="案头青灯：如何为博客新增文章、本地预览与发布上线，以及删除文章和改动主题的速查手册（2026-12 更新）。">
   <link rel="canonical" href="https://jessenlee.com/2025/07/19/%E6%9B%B4%E6%96%B0%E6%B3%95/">
   
   <link rel="icon" href="/img/favicon.ico">
@@ -43,170 +43,134 @@
     
   </header>
   <div class="prose"><blockquote>
-<p>摘要：Hexo 博客的日常维护速查手册——从生成、预览到部署的全流程命令，以及如何删除文章和管理主题。</p>
+<p>摘要：如何为博客新增文章、本地预览与发布上线，以及删除文章和改动主题的速查手册（2026-12 更新）。</p>
 </blockquote>
-<h1 id="Hexo-博客维护速查手册">Hexo 博客维护速查手册</h1>
-<p>如果你和我一样，隔段时间才写一篇博客，那么每次打开项目的时候大概率已经忘了命令。这篇文章是我自己用的速查手册，涵盖 Hexo 博客从写作到部署的完整流程。</p>
-<h2 id="写作流程">写作流程</h2>
-<h3 id="创建新文章">创建新文章</h3>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo new post &quot;文章标题&quot;</code></pre>
-<p>这会在 <code>source/_posts/</code> 下生成一个 Markdown 文件。文件名会自动以标题生成，格式为 <code>文章标题.md</code>。</p>
-<p>你也可以指定文章类型：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo new page &quot;关于我&quot;          # 创建页面
-hexo new draft &quot;草稿标题&quot;       # 创建草稿（不会发布）</code></pre>
-<h3 id="Front-matter-模板">Front-matter 模板</h3>
-<p>每篇文章顶部的 YAML 头信息决定了文章的元数据。常用字段：</p>
-<pre class="line-numbers language-yaml" data-language="yaml" data-start="1"><code class="language-yaml">---
-title: 文章标题
-date: 2025-07-19 15:28:52
-categories: [技术, 前端]     # 支持多级分类
-tags: [Hexo, 博客, 部署]      # 标签列表
-cover: https:&#x2F;&#x2F;example.com&#x2F;image.jpg  # 封面图
----</code></pre>
-<p>分类支持多级嵌套，写法有两种：</p>
-<pre class="line-numbers language-yaml" data-language="yaml" data-start="1"><code class="language-yaml">categories:
-  - 技术
-  - 前端      # 表示 技术&#x2F;前端
-
-categories: [技术, 前端]   # 同上</code></pre>
-<p>Tags 同样支持多个标签：</p>
-<pre class="line-numbers language-yaml" data-language="yaml" data-start="1"><code class="language-yaml">tags:
-  - Hexo
-  - 博客
-  - 教程</code></pre>
-<h3 id="草稿机制">草稿机制</h3>
-<p>如果文章写到一半暂时不想发布，可以先放到草稿中：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo new draft &quot;未完成的文章&quot;</code></pre>
-<p>草稿存放在 <code>source/_drafts/</code> 目录，不会在生成时包含。需要发布时：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo publish &quot;未完成的文章&quot;</code></pre>
-<h2 id="构建与预览">构建与预览</h2>
-<h3 id="三条核心命令">三条核心命令</h3>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo clean    # 清除缓存和已生成文件
-hexo g        # 生成静态文件（generate 的缩写）
-hexo s        # 启动本地预览服务器（server 的缩写）</code></pre>
-<p><code>hexo clean</code> 会删除 <code>public/</code> 目录和缓存。在遇到页面更新不生效的情况时，先 clean 再 generate 可以解决大部分问题。</p>
-<p><code>hexo s</code> 默认监听 <code>http://localhost:4000</code>，支持热重载——修改 Markdown 文件后刷新浏览器即可看到变化。如果想指定端口：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo s -p 5000</code></pre>
-<h3 id="日常写作工作流">日常写作工作流</h3>
-<p>打开本地预览，边写边看效果：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo s</code></pre>
-<p>写完后生成并部署：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</code></pre>
-<p>如果你用的是 Git 管理源码，别忘了把新增的文章也提交上去：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">git add source&#x2F;_posts&#x2F;新文章.md
-git commit -m &quot;add: 新文章标题&quot;
-git push</code></pre>
-<h2 id="部署到线上">部署到线上</h2>
-<h3 id="GitHub-Pages-部署">GitHub Pages 部署</h3>
-<p>在 <code>_config.yml</code> 中配置：</p>
-<pre class="line-numbers language-yaml" data-language="yaml" data-start="1"><code class="language-yaml">deploy:
-  type: git
-  repo: https:&#x2F;&#x2F;github.com&#x2F;用户名&#x2F;用户名.github.io.git
-  branch: master   # 或 main</code></pre>
-<p>确保已安装部署插件：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm install hexo-deployer-git --save</code></pre>
-<p>然后执行部署：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo d</code></pre>
-<p><code>hexo d</code> 会将 <code>public/</code> 目录的内容推送到配置的远程仓库分支上，GitHub Pages 会自动完成后续的构建和上线。</p>
-<h3 id="部署常见问题">部署常见问题</h3>
-<p>部署时如果遇到冲突，通常是 <code>public/</code> 和远程分支历史不一致导致的。解决方法是强制推送（仅在你确定远程内容可以覆盖时使用）：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash"># 进入 public 目录手动处理
-cd public
-git push -f</code></pre>
-<p>或者更简单的方式——重新生成后再部署：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</code></pre>
-<p>如果提示找不到 git 部署插件，安装即可：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm install hexo-deployer-git --save</code></pre>
-<h2 id="删除文章">删除文章</h2>
-<p>有几种方式可以删除不需要的文章。</p>
-<h3 id="方式一：直接删除文件（推荐）">方式一：直接删除文件（推荐）</h3>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash"># 删除本地文件
-rm source&#x2F;_posts&#x2F;unwanted-post.md
-
-# 提交删除记录
-git add source&#x2F;_posts&#x2F;unwanted-post.md
-git commit -m &quot;Remove unwanted post&quot;
-git push</code></pre>
-<p>注意，删除后需要重新生成和部署：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</code></pre>
-<h3 id="方式二：转为草稿">方式二：转为草稿</h3>
-<p>如果只是暂时不想公开，可以移到草稿目录：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">mv source&#x2F;_posts&#x2F;unwanted-post.md source&#x2F;_drafts&#x2F;</code></pre>
-<p>这样文章不会被生成，但内容保留，以后需要时可以 <code>hexo publish</code> 恢复。</p>
-<h2 id="管理主题">管理主题</h2>
-<p>主题存放在 <code>themes/</code> 目录下。默认使用的是 landscape 主题，也可以切换到其他主题。</p>
-<h3 id="安装新主题">安装新主题</h3>
-<p>大多数 Hexo 主题通过 Git 子模块或直接 clone 的方式安装：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">git clone https:&#x2F;&#x2F;github.com&#x2F;主题作者&#x2F;主题仓库.git themes&#x2F;主题名</code></pre>
-<p>然后在 <code>_config.yml</code> 中切换：</p>
-<pre class="line-numbers language-yaml" data-language="yaml" data-start="1"><code class="language-yaml">theme: 主题名</code></pre>
-<h3 id="更新主题">更新主题</h3>
-<p>如果主题是通过 Git 管理的，直接拉取更新：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">cd themes&#x2F;主题名
-git pull</code></pre>
-<h3 id="主题配置">主题配置</h3>
-<p>每个主题通常有自己的 <code>_config.yml</code>（位于 <code>themes/主题名/_config.yml</code>），与 Hexo 的全局 <code>_config.yml</code> 是分开的。主题配置一般包括：</p>
-<ul>
-<li>导航菜单</li>
-<li>社交链接</li>
-<li>评论系统（Gitalk、Disqus 等）</li>
-<li>统计代码</li>
-<li>侧边栏组件</li>
-<li>代码高亮风格</li>
-</ul>
-<p>修改主题配置后需要重新生成才能看到效果。</p>
-<h2 id="配置文件说明">配置文件说明</h2>
-<p>Hexo 项目有两个层级的配置：</p>
+<h1 id="博客维护方法">博客维护方法</h1>
+<p>隔段时间才写一篇，再来维护时多半已经忘了命令。这篇是我给自己留的速查手册，按现在实际在用的方式整理：<strong>本地写 Markdown，推到源仓库，自动发布上线</strong>。</p>
+<h2 id="先认清三个地方">先认清三个地方</h2>
 <table>
 <thead>
 <tr>
-<th>文件</th>
+<th>名称</th>
+<th>位置</th>
 <th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>_config.yml</code></td>
-<td>站点全局配置（标题、URL、部署等）</td>
+<td>本地目录</td>
+<td><code>C:/Users/Administrator/Documents/blog/hexo-source</code></td>
+<td>写作与构建的工作目录</td>
 </tr>
 <tr>
-<td><code>themes/主题名/_config.yml</code></td>
-<td>主题专属配置（外观、组件等）</td>
+<td>私有源仓库</td>
+<td><code>jessenlee/blog-source</code>（<code>main</code> 分支）</td>
+<td>存文章源码、主题与后台配置，<strong>平时只推这里</strong></td>
+</tr>
+<tr>
+<td>公开站点仓库</td>
+<td><code>jessenlee/jessenlee.github.io</code>（<code>main</code> 分支）</td>
+<td>只存生成的静态页面，由 Actions 自动同步，<strong>不要手动推送</strong></td>
 </tr>
 </tbody>
 </table>
-<h3 id="站点配置要点">站点配置要点</h3>
-<pre class="line-numbers language-yaml" data-language="yaml" data-start="1"><code class="language-yaml"># 站点信息
-title: 我的博客
-subtitle: &#39;&#39;
-description: &#39;&#39;
-author: 你的名字
-language: zh-CN
+<p>线上域名 <code>https://jessenlee.com</code> 指向公开站点仓库。主题是 <code>themes/minimal</code>（案头青灯），站点配置在根目录 <code>_config.yml</code>。</p>
+<h2 id="新增一篇文章（本地方式，推荐）">新增一篇文章（本地方式，推荐）</h2>
+<h3 id="1-新建-Markdown-文件">1. 新建 Markdown 文件</h3>
+<p>在 <code>hexo-source/source/_posts/</code> 下新建 <code>文章标题.md</code>，或执行：</p>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">cd C:&#x2F;Users&#x2F;Administrator&#x2F;Documents&#x2F;blog&#x2F;hexo-source
+npx hexo new post &quot;文章标题&quot;</code></pre>
+<p>文章顶部写 Front-matter，字段与网站后台保持一致：</p>
+<pre class="line-numbers language-yaml" data-language="yaml" data-start="1"><code class="language-yaml">---
+title: &quot;文章标题&quot;
+date: &quot;2026-12-26T21:00:00+08:00&quot;
+description: &quot;显示在首页目录里的一句话摘要&quot;
+categories: [&quot;随笔&quot;]        # 技术 &#x2F; 读书笔记 &#x2F; 随笔，选一个
+cover:                      # 可选，封面图地址
+cover_alt:                  # 可选，封面说明
+---</code></pre>
+<p>正文用 Markdown 写即可。文章 URL 由 <code>_config.yml</code> 的 <code>permalink: :year/:month/:day/:title/</code> 决定，所以<strong>定稿后尽量不要改日期和文件名</strong>，以免旧链接失效。</p>
+<h3 id="2-本地预览">2. 本地预览</h3>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm run preview</code></pre>
+<p>这条命令会先构建（生成后台配置、清理缓存、生成静态页），再启动 <code>http://127.0.0.1:4000</code>。改完文字刷新浏览器即可查看；结束预览按 <code>Ctrl+C</code>。</p>
+<p>只想检查构建是否通过，可以单独执行：</p>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm run build</code></pre>
+<blockquote>
+<p>项目没有配置 <code>hexo d</code> 部署插件，也不需要它。构建产物在 <code>public/</code>，仅供本地查看和 Actions 发布使用。</p>
+</blockquote>
+<h3 id="3-提交并推送">3. 提交并推送</h3>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">git add source&#x2F;_posts&#x2F;文章标题.md
+git commit -m &quot;add: 文章标题&quot;
+git push origin main</code></pre>
+<p>推送到 <code>blog-source</code> 的 <code>main</code> 后，会自动触发 <code>Publish blog</code> 工作流：拉取源码 → <code>npm ci &amp;&amp; npm run build</code> → 把 <code>public/</code> 同步到 <code>jessenlee.github.io</code> 的 <code>main</code> → GitHub Pages 上线。通常 1–2 分钟生效，Pages 缓存最长约 10 分钟，没看到就 <code>Ctrl+F5</code> 强制刷新。</p>
+<p>自动发布依赖源仓库的两个 Actions 配置：变量 <code>CMS_OAUTH_BASE_URL</code>（指向 OAuth 登录服务）和 Secret <code>PAGES_PUBLISH_TOKEN</code>（对 <code>jessenlee.github.io</code> 有 Contents 读写权限的 GitHub 令牌）。若工作流失败，去 <code>blog-source</code> 的 <strong>Actions → Publish blog</strong> 看日志。</p>
+<h2 id="新增一篇文章（网站后台方式）">新增一篇文章（网站后台方式）</h2>
+<p>打开 <code>https://jessenlee.com/admin/</code>，用 GitHub 登录，左侧「文章」→ <strong>New 文章</strong>，填写：</p>
+<ul>
+<li><strong>标题</strong>、<strong>日期</strong>（必填）</li>
+<li><strong>分类</strong>：<code>技术</code> / <code>读书笔记</code> / <code>随笔</code> 三选一</li>
+<li><strong>摘要</strong>、<strong>封面 / 封面说明</strong>（选填，建议写摘要）</li>
+<li><strong>正文</strong>：富文本编辑，右侧实时预览与前台「案头青灯」版式一致</li>
+</ul>
+<p>右上角点 <strong>Publish</strong> 即提交到 <code>blog-source</code> 的 <code>main</code>，后续自动发布流程与本地方式相同（后台已设为 <code>simple</code> 模式，不需要建草稿 PR）。</p>
+<blockquote>
+<p>后台登录走 Cloudflare Worker 的 OAuth 服务；若所在网络打不开 <code>workers.dev</code>，直接用上面的本地方式即可，效果完全一样。</p>
+</blockquote>
+<h2 id="删除或修改文章">删除或修改文章</h2>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash"># 删除
+git rm source&#x2F;_posts&#x2F;文章标题.md
+git commit -m &quot;remove: 文章标题&quot;
+git push origin main
 
-# URL
-url: https:&#x2F;&#x2F;你的域名.github.io
-
-# 文章设置
-new_post_name: :title.md
-default_category: uncategorized
-
-# 分页
-index_generator:
-  per_page: 10</code></pre>
-<h2 id="附：常用速查">附：常用速查</h2>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo new post &quot;标题&quot;     # 新建文章
-hexo new draft &quot;标题&quot;    # 新建草稿
-hexo publish &quot;标题&quot;      # 发布草稿
-hexo clean              # 清除缓存
-hexo g                  # 生成静态文件
-hexo s                  # 本地预览（localhost:4000）
-hexo d                  # 部署
-hexo list post          # 列出所有文章
-hexo list page          # 列出所有页面</code></pre>
-<p>日常使用频率最高的三个：</p>
-<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">hexo s                  # 写作时，边写边看
-hexo clean &amp;&amp; hexo g &amp;&amp; hexo d  # 写完发布</code></pre>
-<p>记住这句就够了。</p>
+# 修改
+git add source&#x2F;_posts&#x2F;文章标题.md
+git commit -m &quot;update: 文章标题&quot;
+git push origin main</code></pre>
+<p>只是暂时不想公开，把文件移到 <code>source/_drafts/</code> 并提交即可，草稿不会生成到站点。</p>
+<p>推送后同样由 <code>Publish blog</code> 自动重建并同步线上；若本地生成的页面有残留，先 <code>npm run build</code>（内部已含 <code>hexo clean</code>）再检查。</p>
+<h2 id="改动主题与文案">改动主题与文案</h2>
+<p>版式、诗句、配色都在 <code>hexo-source/themes/minimal/</code>：</p>
+<ul>
+<li><code>source/css/site.css</code>：配色、纸纹、线装版框与字体排版</li>
+<li><code>layout/*.ejs</code>、<code>layout/partials/posts.ejs</code>：刊头诗句、导航、首页题词、页脚及文章列表</li>
+<li><code>source/admin/index.html</code>、<code>source/css/admin.css</code>、<code>source/css/admin-preview.css</code>：写作后台的外观与实时预览模板</li>
+<li><code>scripts-config/admin.cjs</code>：后台字段与发布模式（<code>publish_mode: simple</code>）</li>
+</ul>
+<p>改完先 <code>npm run preview</code> 确认，再 <code>git add -A &amp;&amp; git commit &amp;&amp; git push origin main</code> 推送上线。</p>
+<h2 id="常见问题">常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推送后网站没更新</td>
+<td>看 <code>blog-source</code> → Actions → <code>Publish blog</code> 是否成功；成功但页面仍旧，多半是 Pages 缓存，稍等并强制刷新</td>
+</tr>
+<tr>
+<td>工作流报 <code>could not read Username</code></td>
+<td>Secret <code>PAGES_PUBLISH_TOKEN</code> 过期，在源仓库 Settings → Secrets and variables → Actions 更新令牌</td>
+</tr>
+<tr>
+<td>后台发布后没上线</td>
+<td>检查 Actions 变量 <code>CMS_OAUTH_BASE_URL</code> 是否非空，以及 <code>Publish blog</code> 运行状态</td>
+</tr>
+<tr>
+<td>本地预览端口被占用</td>
+<td>结束占用的 4000 端口进程，或改用 <code>npx http-server public -a 127.0.0.1 -p 5000 -c-1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="附：速查">附：速查</h2>
+<pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">cd C:&#x2F;Users&#x2F;Administrator&#x2F;Documents&#x2F;blog&#x2F;hexo-source
+npx hexo new post &quot;文章标题&quot;    # 新建文章
+npm run preview               # 构建并本地预览（127.0.0.1:4000）
+npm run build                 # 仅构建，检查是否报错
+git add -A &amp;&amp; git commit -m &quot;...&quot; &amp;&amp; git push origin main   # 推送后自动上线</code></pre>
+<p>日常写文章记住三步就够：<strong>写 <code>_posts/*.md</code> → <code>npm run preview</code> 看一眼 → <code>git push origin main</code></strong>。</p>
 </div>
   <p class="article-back"><a href="/">← 返回书目</a></p>
 </article>
