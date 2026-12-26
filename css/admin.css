@@ -1,0 +1,170 @@
+@charset "utf-8";
+
+/* 案头青灯 · 写作后台 */
+:root {
+  --paper: #f4eedf;
+  --paper-2: #eee5d0;
+  --paper-3: #f8f3e7;
+  --ink: #2b2620;
+  --ink-soft: #635a4d;
+  --ink-faint: #9a8f7c;
+  --cinnabar: #a33b2e;
+  --wood: #7a6248;
+  --line: #cfc2a8;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --kai: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
+}
+
+html, body { background: var(--paper) !important; color: var(--ink) !important; }
+.nc-root, .nc-root *, .nc-root input, .nc-root button, .nc-root textarea, .nc-root select {
+  font-family: var(--serif) !important;
+}
+
+/* 登录页 */
+.nc-login, [class*="nc-login"] {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+.nc-login::before, .nc-login-container::before {
+  content: "满目山河空念远，落花风雨更伤春。";
+  display: block;
+  text-align: center;
+  font: 18px/1.8 var(--kai);
+  letter-spacing: .16em;
+  color: var(--wood);
+  margin: 0 auto 28px;
+  padding-bottom: 18px;
+  border-bottom: 3px double var(--wood);
+  max-width: 360px;
+}
+.nc-login-title, .nc-login h1, .nc-login h2 {
+  color: var(--ink) !important;
+  font-family: var(--kai) !important;
+  letter-spacing: .12em !important;
+}
+.nc-login-button, [class*="nc-login-button"] {
+  background: var(--cinnabar) !important;
+  border: 1px solid var(--cinnabar) !important;
+  border-radius: 2px !important;
+  color: var(--paper-3) !important;
+  letter-spacing: .14em !important;
+  box-shadow: none !important;
+}
+.nc-login-button:hover, [class*="nc-login-button"]:hover {
+  background: #8c3025 !important;
+}
+
+/* 整体骨架 */
+.nc-app, .nc-main, .nc-content, .nc-editor, .nc-panel, .nc-card,
+[class*="nc-sidebar"], [class*="nc-topBar"], [class*="nc-topbar"] {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.nc-sidebar, [class*="nc-sidebar"] {
+  background: var(--paper-2) !important;
+  border-right: 1px solid var(--line) !important;
+}
+.nc-sidebar-nav-item, [class*="nc-sidebar-nav-item"] {
+  color: var(--ink-soft) !important;
+  border-radius: 2px !important;
+  letter-spacing: .1em !important;
+}
+.nc-sidebar-nav-item:hover, [class*="nc-sidebar-nav-item"]:hover {
+  background: rgba(163, 59, 46, .08) !important;
+  color: var(--cinnabar) !important;
+}
+.nc-sidebar-nav-item[aria-current="page"], [class*="nc-sidebar-nav-item"][aria-current="page"] {
+  border-left: 3px solid var(--cinnabar) !important;
+  color: var(--cinnabar) !important;
+  font-weight: 600 !important;
+}
+.nc-topbar, [class*="nc-topBar"], [class*="nc-topbar"] {
+  border-bottom: 3px double var(--wood) !important;
+}
+.nc-topbar-title, .nc-topBarTitle, [class*="nc-topBarTitle"] {
+  font-family: var(--kai) !important;
+  letter-spacing: .12em !important;
+  color: var(--ink) !important;
+}
+
+/* 标题与文字 */
+.nc-root h1, .nc-root h2, .nc-root h3, .nc-root h4 {
+  color: var(--ink) !important;
+  font-family: var(--kai) !important;
+  letter-spacing: .06em !important;
+}
+.nc-root p, .nc-root label, .nc-root span, .nc-root div { color: var(--ink); }
+.nc-root hr { border-color: var(--line) !important; }
+.nc-root a { color: var(--cinnabar) !important; }
+
+/* 按钮 */
+.nc-root button, .nc-button, [class*="nc-button"] {
+  border-radius: 2px !important;
+  border-color: var(--line) !important;
+  background: var(--paper-3) !important;
+  color: var(--ink) !important;
+  letter-spacing: .06em !important;
+  box-shadow: none !important;
+}
+.nc-root button:hover, .nc-button:hover, [class*="nc-button"]:hover {
+  border-color: var(--wood) !important;
+  color: var(--cinnabar) !important;
+}
+.nc-root button[class*="primary"], .nc-button-primary, [class*="nc-button-primary"],
+[class*="nc-button"].nc-button-primary {
+  background: var(--cinnabar) !important;
+  border-color: var(--cinnabar) !important;
+  color: var(--paper-3) !important;
+}
+.nc-root button[class*="primary"]:hover, .nc-button-primary:hover, [class*="nc-button-primary"]:hover {
+  background: #8c3025 !important;
+  color: #fff !important;
+}
+
+/* 表单控件 */
+.nc-root input, .nc-root textarea, .nc-root select,
+.nc-input, .nc-textarea, .nc-select, [class*="nc-input"], [class*="nc-textarea"] {
+  background: var(--paper-3) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.nc-root input:focus, .nc-root textarea:focus, .nc-root select:focus,
+.nc-input:focus, .nc-textarea:focus, .nc-select:focus {
+  border-color: var(--cinnabar) !important;
+  outline: none !important;
+}
+.nc-root input::placeholder, .nc-root textarea::placeholder { color: var(--ink-faint) !important; }
+.nc-root .nc-field, [class*="nc-field"] { border-color: var(--line) !important; }
+.nc-root .nc-field-label, [class*="nc-field-label"] {
+  color: var(--wood) !important;
+  letter-spacing: .1em !important;
+}
+
+/* 卡片与列表 */
+.nc-root .nc-card, .nc-root .nc-panel, [class*="nc-card"], [class*="nc-panel"] {
+  background: var(--paper-3) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+.nc-root .nc-list-item, [class*="nc-list-item"] {
+  border-bottom: 1px dashed var(--line) !important;
+}
+.nc-root .nc-list-item:hover, [class*="nc-list-item"]:hover {
+  background: rgba(163, 59, 46, .05) !important;
+}
+
+/* 预览区 */
+.nc-editor-preview, [class*="nc-editor-preview"], [class*="nc-preview"] {
+  background: var(--paper) !important;
+  border-left: 1px solid var(--line) !important;
+}
+
+/* 滚动条 */
+.nc-root ::-webkit-scrollbar { width: 8px; height: 8px; }
+.nc-root ::-webkit-scrollbar-track { background: var(--paper-2); }
+.nc-root ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+.nc-root ::-webkit-scrollbar-thumb:hover { background: var(--wood); }

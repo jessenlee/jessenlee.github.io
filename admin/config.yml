@@ -8,7 +8,7 @@
     "base_url": "https://jessenlee-blog-auth.19377329.workers.dev"
   },
   "local_backend": false,
-  "publish_mode": "editorial_workflow",
+  "publish_mode": "simple",
   "site_url": "https://jessenlee.com",
   "media_folder": "source/media",
   "public_folder": "/media",

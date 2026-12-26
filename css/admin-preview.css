@@ -1,0 +1,11 @@
+@charset "utf-8";
+
+/* 案头青灯 · 编辑器实时预览 */
+html, body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+body { padding: 28px 48px 60px; }
+.nc-root, .nc-editor-preview, .nc-preview {
+  background: var(--paper) !important;
+}

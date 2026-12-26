@@ -5,17 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/img/favicon.ico">
-  <title>文章管理 · JessenLee</title>
+  <link rel="stylesheet" href="/css/admin.css" id="admin-theme">
+  <title>书案 · JessenLee</title>
 </head>
 <body>
 <script src="./decap-cms.js"></script>
 <script>
   CMS.registerPreviewStyle('/css/site.css');
+  CMS.registerPreviewStyle('/css/admin-preview.css');
   CMS.registerPreviewTemplate('posts', createClass({
     render: function () {
       const entry = this.props.entry;
-      const children = [h('h1', {}, entry.getIn(['data', 'title']))];
+      const title = entry.getIn(['data', 'title']);
+      const date = entry.getIn(['data', 'date']);
+      const description = entry.getIn(['data', 'description']);
       const cover = entry.getIn(['data', 'cover']);
+      const categories = entry.getIn(['data', 'categories']);
+
+      const dateText = date ? String(date).slice(0, 10).replace(/-/g, '.') : '未定日期';
+      const children = [
+        h('div', { className: 'kicker' }, '案 头 青 灯 · 书 案 预 览'),
+        h('header', { className: 'article-header' },
+          h('div', { className: 'article-meta' },
+            h('time', {}, dateText),
+            categories ? h('span', { className: 'cat' }, categories.join(' · ')) : null
+          ),
+          h('h1', { className: 'article-title' }, title),
+          h('p', { className: 'article-byline' }, 'JessenLee　·　一盏灯，一卷书，半盏茶')
+        )
+      ];
       if (cover) {
         children.push(h('img', {
           className: 'cover',
@@ -23,11 +41,23 @@
           alt: entry.getIn(['data', 'cover_alt']) || '',
         }));
       }
-      return h('article', { className: 'site-shell' },
-        h('header', { className: 'article-header' }, ...children),
-        h('div', { className: 'prose' }, this.props.widgetFor('body')));
+      const bodyChildren = [];
+      if (description) bodyChildren.push(h('blockquote', {}, description));
+      bodyChildren.push(this.props.widgetFor('body'));
+      children.push(h('div', { className: 'prose' }, ...bodyChildren));
+      return h('article', { className: 'article' }, ...children);
     },
   }));
+</script>
+<script>
+  /* Decap CMS 的动态样式在脚本执行后注入，确保书案主题最后生效 */
+  function liftAdminTheme() {
+    const link = document.getElementById('admin-theme');
+    if (link) document.head.appendChild(link);
+  }
+  window.addEventListener('load', liftAdminTheme);
+  setTimeout(liftAdminTheme, 600);
+  setTimeout(liftAdminTheme, 2000);
 </script>
 </body>
 </html>
