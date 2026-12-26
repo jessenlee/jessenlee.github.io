@@ -90,6 +90,7 @@ cover:                      # 可选，封面图地址
 cover_alt:                  # 可选，封面说明
 ---</code></pre>
 <p>正文用 Markdown 写即可。文章 URL 由 <code>_config.yml</code> 的 <code>permalink: :year/:month/:day/:title/</code> 决定，所以<strong>定稿后尽量不要改日期和文件名</strong>，以免旧链接失效。</p>
+<p>分类不用预先登记：<code>scripts-config/admin.cjs</code> 会在构建时自动扫描所有文章的 <code>categories</code>，新写的分类（如「年度总结」）跑一次 <code>npm run build</code> 或 <code>npm run publish</code> 后，就会自动出现在网站后台的分类下拉里。</p>
 <h3 id="2-本地预览">2. 本地预览</h3>
 <pre class="line-numbers language-bash" data-language="bash" data-start="1"><code class="language-bash">npm run preview</code></pre>
 <p>这条命令会先构建（生成后台配置、清理缓存、生成静态页），再启动 <code>http://127.0.0.1:4000</code>。改完文字刷新浏览器即可查看；结束预览按 <code>Ctrl+C</code>。</p>
