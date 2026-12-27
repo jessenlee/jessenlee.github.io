@@ -324,8 +324,6 @@ img { display: block; max-width: 100%; height: auto; }
   letter-spacing: .14em;
   color: var(--ink-faint);
 }
-.footer .poem { font: 14px/1.6 var(--kai); color: var(--ink-soft); }
-
 @media (max-width: 720px) {
   .sheet { margin: 12px; }
   .sheet::before, .sheet::after, .couplet, .hero-side { display: none; }
