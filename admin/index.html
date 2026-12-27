@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="/img/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="shortcut icon" href="/img/favicon.ico">
   <link rel="stylesheet" href="/css/admin.css" id="admin-theme">
   <title>书案 · JessenLee</title>
 </head>
@@ -31,7 +32,7 @@
             categories ? h('span', { className: 'cat' }, categories.join(' · ')) : null
           ),
           h('h1', { className: 'article-title' }, title),
-          h('p', { className: 'article-byline' }, 'JessenLee　·　一盏灯，一卷书，半盏茶')
+          h('p', { className: 'article-byline' }, 'JessenLee')
         )
       ];
       if (cover) {
